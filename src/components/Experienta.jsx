@@ -1,15 +1,16 @@
-import { experienta, experientaSubtitlu } from '../data/content.js'
+import { useTexte } from '../limba.jsx'
 import { useReveal } from '../hooks/animatii.js'
 import AntetSectiune from './AntetSectiune.jsx'
 import Reveal from './Reveal.jsx'
 
 export default function Experienta() {
+  const { experienta, experientaSubtitlu, ui } = useTexte()
   const [refTimeline, vizibil] = useReveal({ threshold: 0.2 })
 
   return (
     <section className="sectiune sectiune--gri" id="experienta">
       <div className="container">
-        <AntetSectiune numar="02" titlu="Experiență profesională" subtitlu={experientaSubtitlu} />
+        <AntetSectiune numar="02" titlu={ui.titluri.experienta} subtitlu={experientaSubtitlu} />
 
         <div className={`timeline ${vizibil ? 'is-vizibil' : ''}`} ref={refTimeline}>
           {experienta.map((e, i) => (

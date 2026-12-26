@@ -1,26 +1,29 @@
-import { despre, inchidere, calificari, competente, dimensiuniPoze } from '../data/content.js'
+import { contact, poze, dimensiuniPoze } from '../data/content.js'
+import { useTexte } from '../limba.jsx'
 import { IconAward, IconTools } from './Icons.jsx'
 import ImagineCuFallback from './ImagineCuFallback.jsx'
 import AntetSectiune from './AntetSectiune.jsx'
 import Reveal from './Reveal.jsx'
 
 export default function Despre() {
+  const { despre, inchidere, calificari, competente, ui } = useTexte()
+
   return (
     <section className="sectiune sectiune--alb" id="despre">
       <div className="container">
-        <AntetSectiune numar="03" titlu="Despre" />
+        <AntetSectiune numar="03" titlu={ui.titluri.despre} />
 
         <div className="despre__grid">
           <Reveal className="despre__text" variant="left">
             <figure className="despre__profil">
               <ImagineCuFallback
-                src={`${import.meta.env.BASE_URL}images/profil`}
-                alt="Kacso Cati, PFA control calitate în Cisnădie, jud. Sibiu"
-                eticheta="Poză de profil"
+                src={poze.profil}
+                alt={ui.despre.altPoza}
+                eticheta={ui.despre.pozaProfil}
                 latime={dimensiuniPoze.profil.latime}
                 inaltime={dimensiuniPoze.profil.inaltime}
               />
-              <figcaption>Kacso Cati</figcaption>
+              <figcaption>{contact.nume}</figcaption>
             </figure>
             {despre.map((p, i) => (
               <p key={i}>{p}</p>
@@ -32,7 +35,7 @@ export default function Despre() {
             <div className="despre__box">
               <h3>
                 <IconAward style={{ width: 20, height: 20, color: 'var(--albastru-mediu)' }} />
-                Calificări &amp; certificări
+                {ui.despre.calificari}
               </h3>
               <div className="tag-lista">
                 {calificari.map((c) => (
@@ -46,7 +49,7 @@ export default function Despre() {
             <div className="despre__box">
               <h3>
                 <IconTools style={{ width: 20, height: 20, color: 'var(--albastru-mediu)' }} />
-                Competențe
+                {ui.despre.competente}
               </h3>
               <div className="tag-lista">
                 {competente.map((c) => (

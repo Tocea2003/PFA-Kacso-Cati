@@ -1,4 +1,4 @@
-import { intrebari, intrebariSubtitlu } from '../data/content.js'
+import { useTexte } from '../limba.jsx'
 import AntetSectiune from './AntetSectiune.jsx'
 import Reveal from './Reveal.jsx'
 
@@ -6,10 +6,12 @@ import Reveal from './Reveal.jsx'
 // vizibile in pagina, nu ascunse, ca datele structurate FAQPage sa fie valide.
 // <details> ramane functional si fara JS.
 export default function Intrebari() {
+  const { intrebari, intrebariSubtitlu, ui } = useTexte()
+
   return (
     <section className="sectiune sectiune--alb" id="intrebari">
       <div className="container">
-        <AntetSectiune numar="04" titlu="Întrebări frecvente" subtitlu={intrebariSubtitlu} />
+        <AntetSectiune numar="04" titlu={ui.titluri.intrebari} subtitlu={intrebariSubtitlu} />
 
         <div className="faq">
           {intrebari.map((item, i) => (

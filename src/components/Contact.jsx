@@ -1,10 +1,15 @@
 import { useRef, useState } from 'react'
-import { contact, zonaDeservita, construiesteLinkWhatsApp } from '../data/content.js'
+import { contact, construiesteLinkWhatsApp } from '../data/content.js'
+import { useTexte } from '../limba.jsx'
 import { IconPhone, IconMail, IconPin, IconWhatsApp } from './Icons.jsx'
 import AntetSectiune from './AntetSectiune.jsx'
 import Reveal from './Reveal.jsx'
 
 export default function Contact() {
+  const t = useTexte()
+  const { zonaDeservita } = t
+  const etichete = t.ui.contact
+  const form = t.ui.formular
   const [date, setDate] = useState({ nume: '', email: '', mesaj: '' })
   const [erori, setErori] = useState({})
   const formular = useRef(null)
@@ -17,10 +22,10 @@ export default function Contact() {
 
   function valideaza() {
     const er = {}
-    if (!date.nume.trim()) er.nume = 'Introduceți numele.'
+    if (!date.nume.trim()) er.nume = form.eroareNume
     if (date.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(date.email.trim()))
-      er.email = 'Adresa de email nu pare validă.'
-    if (!date.mesaj.trim()) er.mesaj = 'Descrieți ce produse doriți verificate.'
+      er.email = form.eroareEmail
+    if (!date.mesaj.trim()) er.mesaj = form.eroareMesaj
     return er
   }
 
@@ -35,35 +40,32 @@ export default function Contact() {
       formular.current?.elements[campuriGresite[0]]?.focus()
       return
     }
-    const link = construiesteLinkWhatsApp(date)
+    const link = construiesteLinkWhatsApp(t, date)
     window.open(link, '_blank', 'noopener,noreferrer')
   }
 
   const detalii = [
-    { icon: <IconPhone />, label: 'Telefon', val: contact.telefon, href: `tel:+${contact.telefonWhatsApp}` },
-    { icon: <IconMail />, label: 'Email', val: contact.email, href: `mailto:${contact.email}` },
+    { icon: <IconPhone />, label: etichete.telefon, val: t.contact.telefon, href: `tel:+${contact.telefonWhatsApp}` },
+    { icon: <IconMail />, label: etichete.email, val: contact.email, href: `mailto:${contact.email}` },
     {
       icon: <IconPin />,
-      label: 'Sediu',
-      val: contact.adresa,
-      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.adresa)}`,
+      label: etichete.sediu,
+      val: t.contact.adresa,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.adresaHarta)}`,
       extern: true,
-      titlu: 'Vezi adresa pe Google Maps',
+      titlu: etichete.veziHarta,
     },
   ]
 
   return (
     <section className="sectiune sectiune--gri" id="contact">
       <div className="container">
-        <AntetSectiune numar="05" titlu="Contact" subtitlu={'Completați formularul, iar mesajul va fi trimis direct pe WhatsApp cu datele deja scrise.'} />
+        <AntetSectiune numar="05" titlu={t.ui.titluri.contact} subtitlu={etichete.subtitlu} />
 
         <div className="contact__grid">
           <Reveal className="contact__info" variant="left">
-            <h3>Să discutăm despre nevoile dumneavoastră</h3>
-            <p>
-              Pentru orice întrebare legată de verificarea, sortarea sau raportarea calității
-              produselor, mă puteți contacta direct:
-            </p>
+            <h3>{etichete.invitatie}</h3>
+            <p>{etichete.intro}</p>
 
             {detalii.map((d) => (
               <div className="contact-detaliu" key={d.label}>
@@ -89,7 +91,7 @@ export default function Contact() {
             ))}
 
             <div className="contact-zona">
-              <span>Zona deservită</span>
+              <span>{etichete.zona}</span>
               <p>{zonaDeservita.intro}</p>
               <div className="tag-lista">
                 {zonaDeservita.localitati.map((l) => (
@@ -102,11 +104,12 @@ export default function Contact() {
             </div>
 
             <div className="contact-oficial">
-              <span>PFA înregistrată la Registrul Comerțului</span>
+              <span>{etichete.registru}</span>
               <div>
-                <strong>CUI:</strong> {contact.cui} &nbsp;•&nbsp; înregistrată {contact.inregistrata}
+                <strong>{etichete.cui}:</strong> {contact.cui} &nbsp;•&nbsp; {etichete.inregistrata}{' '}
+                {t.contact.inregistrata}
               </div>
-              <div>{contact.caen}</div>
+              <div>{t.contact.caen}</div>
             </div>
           </Reveal>
 
@@ -114,12 +117,11 @@ export default function Contact() {
             <form className="contact-form" ref={formular} onSubmit={trimite} noValidate>
               <p className="contact-form__nota">
                 <IconWhatsApp style={{ width: 18, height: 18, color: 'var(--verde-wa)', flexShrink: 0 }} />
-                La apăsarea butonului se deschide WhatsApp cu mesajul pre-completat. Mai apăsați o
-                dată „Trimite” în WhatsApp și gata.
+                {form.nota}
               </p>
 
               <div className={`camp ${erori.nume ? 'camp--eroare' : ''}`}>
-                <label htmlFor="nume">Nume *</label>
+                <label htmlFor="nume">{form.nume} *</label>
                 <input
                   id="nume"
                   name="nume"
@@ -128,7 +130,7 @@ export default function Contact() {
                   onChange={actualizeaza}
                   aria-invalid={erori.nume ? 'true' : undefined}
                   aria-describedby={erori.nume ? 'eroare-nume' : undefined}
-                  placeholder="Numele dumneavoastră"
+                  placeholder={form.numeExemplu}
                 />
                 {erori.nume && (
                   <div className="camp__eroare" id="eroare-nume" role="alert">
@@ -138,7 +140,7 @@ export default function Contact() {
               </div>
 
               <div className={`camp ${erori.email ? 'camp--eroare' : ''}`}>
-                <label htmlFor="email">Email <span className="camp__opt">(opțional)</span></label>
+                <label htmlFor="email">{form.email} <span className="camp__opt">{form.optional}</span></label>
                 <input
                   id="email"
                   name="email"
@@ -147,7 +149,7 @@ export default function Contact() {
                   onChange={actualizeaza}
                   aria-invalid={erori.email ? 'true' : undefined}
                   aria-describedby={erori.email ? 'eroare-email' : undefined}
-                  placeholder="nume@exemplu.ro"
+                  placeholder={form.emailExemplu}
                 />
                 {erori.email && (
                   <div className="camp__eroare" id="eroare-email" role="alert">
@@ -157,7 +159,7 @@ export default function Contact() {
               </div>
 
               <div className={`camp ${erori.mesaj ? 'camp--eroare' : ''}`}>
-                <label htmlFor="mesaj">Ce produse doriți verificate? *</label>
+                <label htmlFor="mesaj">{form.mesaj} *</label>
                 <textarea
                   id="mesaj"
                   name="mesaj"
@@ -165,7 +167,7 @@ export default function Contact() {
                   onChange={actualizeaza}
                   aria-invalid={erori.mesaj ? 'true' : undefined}
                   aria-describedby={erori.mesaj ? 'eroare-mesaj' : undefined}
-                  placeholder="Descrieți tipul produselor, cantitatea și ce fel de verificare aveți nevoie..."
+                  placeholder={form.mesajExemplu}
                 />
                 {erori.mesaj && (
                   <div className="camp__eroare" id="eroare-mesaj" role="alert">
@@ -176,7 +178,7 @@ export default function Contact() {
 
               <button type="submit" className="btn btn--wa">
                 <IconWhatsApp style={{ width: 20, height: 20 }} />
-                Trimite pe WhatsApp
+                {form.trimite}
               </button>
             </form>
           </Reveal>

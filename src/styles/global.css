@@ -349,6 +349,7 @@ ul {
 .header__nav {
   display: flex;
   gap: 28px;
+  margin-left: auto;
 }
 .header__nav a {
   position: relative;
@@ -377,6 +378,31 @@ ul {
 .header__nav a:hover::after,
 .header__nav a:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* Selectorul de limba: RO / EN / DE, vizibil si pe mobil, langa meniu. */
+.selector-limba {
+  display: flex;
+  gap: 2px;
+  margin-left: 24px;
+  padding-left: 18px;
+  border-left: 1px solid var(--linie);
+}
+.selector-limba a {
+  padding: 6px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gri);
+  border-bottom: 2px solid transparent;
+  transition: color var(--tranzitie);
+}
+.selector-limba a:hover {
+  color: var(--albastru-mediu);
+}
+.selector-limba a[aria-current] {
+  color: var(--albastru);
+  border-bottom-color: var(--alama);
 }
 
 .header__toggle {
@@ -495,12 +521,12 @@ ul {
 }
 @media (min-width: 620px) {
   .servicii__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (min-width: 1000px) {
   .servicii__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .serviciu-card {
@@ -577,6 +603,9 @@ ul {
   flex: 1;
 }
 .serviciu-card__titlu {
+  /* Cuvintele lungi din germana se despart in silabe, nu latesc cardul. */
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-size: 1.2rem;
   color: var(--albastru);
   margin-bottom: 10px;
@@ -1076,6 +1105,11 @@ a.contact-detaliu__val:hover {
   .sectiune {
     padding: 56px 0;
   }
+}
+
+/* Meniul mobil porneste de la 860px: textele in germana plus selectorul de
+   limba nu mai incap pe un rand sub latimea asta. */
+@media (max-width: 860px) {
   .header__nav {
     position: absolute;
     top: 68px;
@@ -1107,5 +1141,11 @@ a.contact-detaliu__val:hover {
   }
   .header__toggle {
     display: block;
+  }
+  .selector-limba {
+    margin-left: auto;
+    margin-right: 6px;
+    padding-left: 0;
+    border-left: none;
   }
 }

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useTexte } from '../limba.jsx'
 
 // Buton flotant "inapoi sus", apare dupa ce derulezi in jos.
 // Cat timp e invizibil il scot din ordinea de Tab (tabIndex -1), ca sa nu
 // ajunga tastatura pe un buton pe care nu-l vede nimeni.
 export default function ScrollTop() {
+  const { ui } = useTexte()
   const [vizibil, setVizibil] = useState(false)
 
   useEffect(() => {
@@ -17,7 +19,7 @@ export default function ScrollTop() {
     <button
       className={`scroll-top ${vizibil ? 'is-vizibil' : ''}`}
       type="button"
-      aria-label="Înapoi sus"
+      aria-label={ui.inapoiSus}
       tabIndex={vizibil ? 0 : -1}
       aria-hidden={vizibil ? undefined : 'true'}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

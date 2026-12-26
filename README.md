@@ -33,13 +33,23 @@ npm run preview
 
 ## Cum editezi continutul
 
-Aproape tot textul este centralizat in **`src/data/content.js`**:
+Textele stau in **`src/data/texte/`**, cate un fisier pentru fiecare limba:
 
-- date de contact (telefon, email, adresa)
-- numarul de WhatsApp (`telefonWhatsApp`, format international fara `+`, ex. `40752291659`)
-- serviciile afisate
-- experienta profesionala
-- calificari si competente
+| Fisier  | Limba   | Adresa pe site |
+| ------- | ------- | -------------- |
+| `ro.js` | romana  | `/`            |
+| `en.js` | engleza | `/en/`         |
+| `de.js` | germana | `/de/`         |
+
+Cele trei fisiere au aceeasi structura. **Orice modificare se face in toate
+trei**; daca un text, un serviciu sau o intrebare lipseste dintr-o limba,
+`npm run build` se opreste si spune ce lipseste.
+
+Tot acolo, in `seo`, sunt titlul si descrierea afisate de Google. Restul
+etichetelor pentru motoarele de cautare le genereaza `src/seo.js`.
+
+Datele comune tuturor limbilor (numarul de WhatsApp, emailul, CUI-ul, pozele) sunt
+in **`src/data/content.js`**.
 
 Nu trebuie sa modifici componentele pentru a schimba textele.
 

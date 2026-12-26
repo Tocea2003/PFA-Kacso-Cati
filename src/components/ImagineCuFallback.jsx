@@ -26,7 +26,7 @@ export default function ImagineCuFallback({
     return (
       <div className="img-fallback" role="img" aria-label={alt}>
         <IconImage />
-        <span>{eticheta || 'Poza demo'}</span>
+        <span>{eticheta}</span>
       </div>
     )
   }

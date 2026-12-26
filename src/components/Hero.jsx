@@ -1,17 +1,20 @@
-import { hero, contact, dimensiuniPoze, construiesteLinkWhatsApp } from '../data/content.js'
+import { contact, poze, dimensiuniPoze, construiesteLinkWhatsApp } from '../data/content.js'
+import { useTexte } from '../limba.jsx'
 import ImagineCuFallback from './ImagineCuFallback.jsx'
 import { IconWhatsApp } from './Icons.jsx'
 
 export default function Hero() {
-  const linkWA = construiesteLinkWhatsApp()
+  const t = useTexte()
+  const { hero, ui } = t
+  const linkWA = construiesteLinkWhatsApp(t)
 
   return (
     <section className="hero" id="top">
       <div className="hero__bg">
         <ImagineCuFallback
-          src={hero.imagine}
-          alt="Control calitate si verificare piese industriale in Sibiu"
-          eticheta="Poza demo — hero"
+          src={poze.hero}
+          alt={ui.hero.altPoza}
+          eticheta={ui.pozaLipsa}
           latime={dimensiuniPoze.hero.latime}
           inaltime={dimensiuniPoze.hero.inaltime}
           prioritate
@@ -34,10 +37,10 @@ export default function Hero() {
             rel="noopener noreferrer"
           >
             <IconWhatsApp style={{ width: 20, height: 20 }} />
-            Scrie pe WhatsApp
+            {ui.hero.butonWhatsApp}
           </a>
           <a className="btn btn--contur" href="#servicii">
-            Vezi serviciile
+            {ui.hero.butonServicii}
           </a>
         </div>
       </div>

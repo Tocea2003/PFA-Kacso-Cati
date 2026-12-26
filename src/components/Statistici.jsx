@@ -1,11 +1,5 @@
 import { useReveal, useCountUp } from '../hooks/animatii.js'
-
-const statistici = [
-  { numar: 20, sufix: '+', eticheta: 'Ani de experiență' },
-  { numar: 8, sufix: '', eticheta: 'Servicii oferite' },
-  { text: 'PFA', eticheta: 'Autorizată din 2026' },
-  { text: 'ISO 9001', eticheta: 'Standard de calitate' },
-]
+import { useTexte } from '../limba.jsx'
 
 function StatNumar({ numar, sufix, activ }) {
   const valoare = useCountUp(numar, activ)
@@ -18,10 +12,11 @@ function StatNumar({ numar, sufix, activ }) {
 }
 
 export default function Statistici() {
+  const { statistici, ui } = useTexte()
   const [ref, vizibil] = useReveal({ threshold: 0.3 })
 
   return (
-    <section className="statistici" ref={ref} aria-label="Cifre cheie">
+    <section className="statistici" ref={ref} aria-label={ui.cifreCheie}>
       <div className="container statistici__grid">
         {statistici.map((s, i) => (
           <div

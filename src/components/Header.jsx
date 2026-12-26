@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react'
 import { contact } from '../data/content.js'
+import { useTexte } from '../limba.jsx'
 import { useProgresScroll } from '../hooks/animatii.js'
 import { IconCheck } from './Icons.jsx'
+import SelectorLimba from './SelectorLimba.jsx'
 
-const linkuri = [
-  { href: '#servicii', text: 'Servicii' },
-  { href: '#experienta', text: 'Experiență' },
-  { href: '#despre', text: 'Despre' },
-  { href: '#intrebari', text: 'Întrebări' },
-  { href: '#contact', text: 'Contact' },
-]
+// Ancorele sectiunilor; textul fiecareia vine din `ui.nav`.
+const sectiuni = ['servicii', 'experienta', 'despre', 'intrebari', 'contact']
 
 export default function Header() {
+  const { ui } = useTexte()
   const [meniuDeschis, setMeniuDeschis] = useState(false)
   const [scrollat, setScrollat] = useState(false)
   const progres = useProgresScroll()
@@ -32,26 +30,28 @@ export default function Header() {
           </span>
           <span>
             {contact.nume}
-            <small>Control calitate • PFA</small>
+            <small>{ui.logoSubtitlu}</small>
           </span>
         </a>
 
         <nav
           id="meniu-principal"
           className={`header__nav ${meniuDeschis ? 'is-open' : ''}`}
-          aria-label="Meniu principal"
+          aria-label={ui.meniu}
         >
-          {linkuri.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setMeniuDeschis(false)}>
-              {l.text}
+          {sectiuni.map((id) => (
+            <a key={id} href={`#${id}`} onClick={() => setMeniuDeschis(false)}>
+              {ui.nav[id]}
             </a>
           ))}
         </nav>
 
+        <SelectorLimba />
+
         <button
           className="header__toggle"
           type="button"
-          aria-label={meniuDeschis ? 'Închide meniul' : 'Deschide meniul'}
+          aria-label={meniuDeschis ? ui.meniuInchide : ui.meniuDeschide}
           aria-controls="meniu-principal"
           aria-expanded={meniuDeschis}
           onClick={() => setMeniuDeschis((v) => !v)}
