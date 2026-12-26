@@ -14,7 +14,7 @@ export const contact = {
 export const valori = ['Professionalism', 'Reliability', 'Quality']
 
 export const hero = {
-  eyebrow: 'Authorised sole trader • Cisnădie, Sibiu County',
+  eyebrow: 'Kacso Cati – quality control and parts inspection, Cisnădie, Sibiu County',
   titlu: 'Product quality control in Sibiu',
   subtitlu:
     'Over 20 years of experience in quality control, product sorting and inspection, defect analysis and production process support. Services for companies in Sibiu, Cisnădie and the surrounding area, tailored to each client’s needs.',
@@ -225,10 +225,10 @@ export const whatsapp = {
 }
 
 export const statistici = [
-  { numar: 20, sufix: '+', eticheta: 'Years of experience' },
-  { numar: 8, sufix: '', eticheta: 'Services offered' },
-  { text: 'PFA', eticheta: 'Authorised since 2026' },
-  { text: 'ISO 9001', eticheta: 'Quality standard' },
+  { valoare: '20+ years', eticheta: 'in quality, logistics and industrial processes' },
+  { valoare: 'Continental', eticheta: 'Product Auditor, Sibiu, 2006–2016' },
+  { valoare: 'Euchner', eticheta: 'Quality and Logistics Director, Cisnădie, since 2016' },
+  { valoare: '8D and 5S', eticheta: 'quality working methods' },
 ]
 
 export const ui = {
@@ -251,7 +251,10 @@ export const ui = {
     contact: 'Contact',
   },
   hero: {
-    altPoza: 'Quality control and inspection of industrial parts in Sibiu',
+    altPoza: 'DQ200 TCU automotive part, an example of an inspected product',
+    vizual: 'Visual inspection',
+    dimensional: 'Dimensional inspection',
+    conform: 'Conforming',
     butonWhatsApp: 'Message on WhatsApp',
     butonServicii: 'View services',
   },

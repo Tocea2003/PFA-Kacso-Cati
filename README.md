@@ -74,25 +74,27 @@ dimensiunea la care e chiar afisata si scrie in `public/images/` doua variante:
 generate se comit in git, ca publicarea pe GitHub Pages sa nu depinda de
 rularea scriptului.
 
-| Fisier sursa                | Unde apare                             |
-| --------------------------- | -------------------------------------- |
-| `hero.jpg`                  | imaginea mare de sus                   |
-| `profil.jpeg`               | poza de profil din sectiunea „Despre"  |
-| `DSG11-scaled.jpg`          | card „Sortare si control calitate"     |
-| `serviciu-dimensional.jpg`  | card „Verificare vizuala si dimens."   |
-| `serviciu-control.jpg`      | card „Identificare defecte"            |
-| `serviciu-rework.jpg`       | card „Rework si suport productie"      |
-| `serviciu-rapoarte.jpg`     | card „Documentatie si raportare"       |
-| `serviciu-logistica.jpg`    | card „Organizare activitati logistice" |
-| `serviciu-suport.jpg`       | card „Suport calitate companii ind."   |
-| `serviciu-reclamatii.jpg`   | card „Gestionarea reclamatiilor"       |
+| Fisier sursa               | Unde apare                                |
+| -------------------------- | ----------------------------------------- |
+| `DSG11-scaled.jpg`         | piesa din partea de sus a paginii         |
+| `profil.jpeg`              | portretul din sectiunea „Despre"          |
+| `serviciu-dimensional.jpg` | card „Verificare vizuala si dimensionala" |
+| `serviciu-logistica.jpg`   | card „Organizare activitati logistice"    |
+| `serviciu-rework.jpg`      | card „Suport calitate companii ind."      |
+
+Celelalte fisiere din folder nu mai apar pe site; raman ca rezerva. Lista
+pozelor publicate e in `poze`, la inceputul scriptului, iar legatura dintre poza
+si serviciu e in `aspectServicii` din `src/data/content.js`.
+
+Etichetele de pe piesa (cota, punctul de control, „Conform") sunt pozitionate in
+CSS, in procente din poza. Daca schimbi poza, ajusteaza-le la `.inspectie`.
 
 Daca schimbi dimensiunile la care e afisata o poza, actualizeaza si
 `dimensiuniPoze` din `src/data/content.js` — valorile de acolo ajung in
 atributele `width`/`height` si tin layoutul pe loc cat timp se incarca poza.
 
-Din `hero.jpg` se genereaza in plus `hero-mobil.webp` (decupaj pentru telefon) si
-`og.jpg` (imaginea care apare cand trimiti linkul pe WhatsApp sau Facebook).
+`public/images/og-ro.jpg`, `og-en.jpg` si `og-de.jpg` sunt imaginile care apar cand
+trimiti linkul pe WhatsApp sau Facebook. Nu sunt generate de script.
 
 Pana pui pozele reale, se afiseaza automat un placeholder stilizat (nimic stricat).
 

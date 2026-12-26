@@ -15,7 +15,7 @@ export const contact = {
 export const valori = ['Professionalität', 'Zuverlässigkeit', 'Qualität']
 
 export const hero = {
-  eyebrow: 'Einzelunternehmen • Cisnădie (Heltau), Kreis Sibiu',
+  eyebrow: 'Kacso Cati – Qualitätskontrolle und Teileprüfung, Cisnădie (Heltau)',
   titlu: 'Qualitätskontrolle von Produkten in Sibiu (Hermannstadt)',
   subtitlu:
     'Über 20 Jahre Erfahrung in der Qualitätskontrolle, der Sortierung und Prüfung von Produkten, der Fehleranalyse und der Unterstützung von Produktionsprozessen. Dienstleistungen für Unternehmen in Sibiu, Cisnădie und Umgebung, abgestimmt auf die Anforderungen jedes Kunden.',
@@ -226,10 +226,10 @@ export const whatsapp = {
 }
 
 export const statistici = [
-  { numar: 20, sufix: '+', eticheta: 'Jahre Erfahrung' },
-  { numar: 8, sufix: '', eticheta: 'Dienstleistungen' },
-  { text: 'PFA', eticheta: 'Eingetragen seit 2026' },
-  { text: 'ISO 9001', eticheta: 'Qualitätsstandard' },
+  { valoare: '20+ Jahre', eticheta: 'in Qualität, Logistik und industriellen Prozessen' },
+  { valoare: 'Continental', eticheta: 'Produktaudit, Sibiu, 2006–2016' },
+  { valoare: 'Euchner', eticheta: 'Leitung Qualität und Logistik, Cisnădie, seit 2016' },
+  { valoare: '8D und 5S', eticheta: 'Arbeitsmethoden im Qualitätswesen' },
 ]
 
 export const ui = {
@@ -252,7 +252,10 @@ export const ui = {
     contact: 'Kontakt',
   },
   hero: {
-    altPoza: 'Qualitätskontrolle und Prüfung von Industrieteilen in Sibiu (Hermannstadt)',
+    altPoza: 'Automobilteil DQ200 TCU, Beispiel eines geprüften Produkts',
+    vizual: 'Sichtprüfung',
+    dimensional: 'Maßprüfung',
+    conform: 'Konform',
     butonWhatsApp: 'Per WhatsApp schreiben',
     butonServicii: 'Leistungen ansehen',
   },

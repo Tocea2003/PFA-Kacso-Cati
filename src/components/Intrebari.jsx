@@ -9,11 +9,10 @@ export default function Intrebari() {
   const { intrebari, intrebariSubtitlu, ui } = useTexte()
 
   return (
-    <section className="sectiune sectiune--alb" id="intrebari">
+    <section className="sectiune sectiune--gri" id="intrebari">
       <div className="container faq__grid">
         <div>
           <AntetSectiune
-            numar="05"
             titlu={ui.titluri.intrebari}
             subtitlu={intrebariSubtitlu}
           />
@@ -21,7 +20,7 @@ export default function Intrebari() {
 
         <div className="faq">
           {intrebari.map((item, i) => (
-            <Reveal key={item.intrebare} variant="up" delay={i * 50}>
+            <Reveal key={item.intrebare} delay={i * 50}>
               <details className="faq__item" open={i === 0}>
                 <summary className="faq__intrebare">
                   <h3>{item.intrebare}</h3>

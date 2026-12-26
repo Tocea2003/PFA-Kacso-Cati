@@ -20,7 +20,7 @@ export const valori = ['Profesionalism', 'Seriozitate', 'Calitate']
 
 // --- Secțiunea Hero ---
 export const hero = {
-  eyebrow: 'PFA autorizată • Cisnădie, jud. Sibiu',
+  eyebrow: 'Kacso Cati – control calitate și verificare piese, Cisnădie, jud. Sibiu',
   titlu: 'Control calitate produse în Sibiu',
   subtitlu:
     'Peste 20 de ani de experiență în controlul calității, sortarea și verificarea produselor, analiza defectelor și suport pentru procesele de producție. Servicii pentru companii din Sibiu, Cisnădie și împrejurimi, adaptate nevoilor fiecărui client.',
@@ -244,10 +244,10 @@ export const whatsapp = {
 
 // --- Cifre cheie ---
 export const statistici = [
-  { numar: 20, sufix: '+', eticheta: 'Ani de experiență' },
-  { numar: 8, sufix: '', eticheta: 'Servicii oferite' },
-  { text: 'PFA', eticheta: 'Autorizată din 2026' },
-  { text: 'ISO 9001', eticheta: 'Standard de calitate' },
+  { valoare: '20+ ani', eticheta: 'în calitate, logistică și procese industriale' },
+  { valoare: 'Continental', eticheta: 'Auditor de produs, Sibiu, 2006–2016' },
+  { valoare: 'Euchner', eticheta: 'Director Calitate și Logistică, Cisnădie, din 2016' },
+  { valoare: '8D și 5S', eticheta: 'metodologii de lucru în calitate' },
 ]
 
 // --- Titluri, butoane, etichete ---
@@ -271,7 +271,10 @@ export const ui = {
     contact: 'Contact',
   },
   hero: {
-    altPoza: 'Control calitate și verificare piese industriale în Sibiu',
+    altPoza: 'Piesă auto DQ200 TCU, exemplu de produs verificat',
+    vizual: 'Control vizual',
+    dimensional: 'Verificare dimensională',
+    conform: 'Conform',
     butonWhatsApp: 'Scrie pe WhatsApp',
     butonServicii: 'Vezi serviciile',
   },

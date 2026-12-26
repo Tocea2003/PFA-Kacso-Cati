@@ -1,4 +1,4 @@
-import { imaginiServicii, dimensiuniPoze, construiesteLinkWhatsApp } from '../data/content.js'
+import { aspectServicii, dimensiuniPoze, construiesteLinkWhatsApp } from '../data/content.js'
 import { useTexte } from '../limba.jsx'
 import ImagineCuFallback from './ImagineCuFallback.jsx'
 import { IconServiciu } from './Icons.jsx'
@@ -10,33 +10,40 @@ export default function Servicii() {
   const { servicii, serviciiSubtitlu, ui } = t
 
   return (
-    <section className="sectiune sectiune--alb" id="servicii">
+    <section className="sectiune" id="servicii">
       <div className="container">
-        <AntetSectiune numar="01" titlu={ui.titluri.servicii} subtitlu={serviciiSubtitlu} />
+        <AntetSectiune titlu={ui.titluri.servicii} subtitlu={serviciiSubtitlu} />
 
         <div className="servicii__grid">
-          {servicii.map((s, i) => (
-            <Reveal key={s.id} variant="up" delay={(i % 4) * 70} className="servicii__celula">
-              <article className="serviciu-card">
-                <div className="serviciu-card__media">
-                  <div className="serviciu-card__poza">
+          {aspectServicii.map(({ id, icon, imagine, lat, principal }) => {
+            const s = servicii.find((x) => x.id === id)
+            const clase = [
+              'serviciu',
+              lat && 'serviciu--lat',
+              imagine && 'serviciu--poza',
+              principal && 'serviciu--principal',
+            ]
+            return (
+              <Reveal as="article" key={id} className={clase.filter(Boolean).join(' ')}>
+                {imagine && (
+                  <div className="serviciu__poza">
                     <ImagineCuFallback
-                      src={imaginiServicii[s.id].imagine}
-                      alt={s.titlu}
+                      src={imagine}
+                      alt=""
                       eticheta={ui.pozaLipsa}
                       latime={dimensiuniPoze.serviciu.latime}
                       inaltime={dimensiuniPoze.serviciu.inaltime}
                     />
                   </div>
-                  <span className="serviciu-card__icon">
-                    <IconServiciu tip={imaginiServicii[s.id].icon} />
+                )}
+                <div className="serviciu__corp">
+                  <span className="serviciu__icon" aria-hidden="true">
+                    <IconServiciu tip={icon} />
                   </span>
-                </div>
-                <div className="serviciu-card__body">
-                  <h3 className="serviciu-card__titlu">{s.titlu}</h3>
-                  <p className="serviciu-card__desc">{s.descriere}</p>
+                  <h3 className="serviciu__titlu">{s.titlu}</h3>
+                  <p className="serviciu__desc">{s.descriere}</p>
                   <a
-                    className="serviciu-card__link"
+                    className="serviciu__link"
                     href={construiesteLinkWhatsApp(t, { mesaj: s.titlu })}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -45,9 +52,9 @@ export default function Servicii() {
                     {ui.cereOferta} <span aria-hidden="true">→</span>
                   </a>
                 </div>
-              </article>
-            </Reveal>
-          ))}
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@ export default function Pasi() {
   return (
     <section className="sectiune sectiune--gri" id="pasi">
       <div className="container">
-        <AntetSectiune numar="02" titlu={ui.titluri.pasi} subtitlu={pasiSubtitlu} />
+        <AntetSectiune titlu={ui.titluri.pasi} subtitlu={pasiSubtitlu} />
 
         <ol className="pasi">
           {pasi.map((p, i) => (

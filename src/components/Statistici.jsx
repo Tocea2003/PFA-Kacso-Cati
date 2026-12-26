@@ -1,40 +1,19 @@
-import { useReveal, useCountUp } from '../hooks/animatii.js'
 import { useTexte } from '../limba.jsx'
 
-function StatNumar({ numar, sufix, activ }) {
-  const valoare = useCountUp(numar, activ)
-  return (
-    <span>
-      {valoare}
-      {sufix}
-    </span>
-  )
-}
-
+// Experienta pe scurt, imediat sub hero.
 export default function Statistici() {
   const { statistici, ui } = useTexte()
-  const [ref, vizibil] = useReveal({ threshold: 0.3 })
 
   return (
-    <section className="statistici" ref={ref} aria-label={ui.cifreCheie}>
-      <div className="container statistici__grid">
-        {statistici.map((s, i) => (
-          <div
-            className={`stat ${vizibil ? 'is-vizibil' : ''}`}
-            key={i}
-            style={{ transitionDelay: `${i * 90}ms` }}
-          >
-            <div className="stat__numar">
-              {s.numar != null ? (
-                <StatNumar numar={s.numar} sufix={s.sufix} activ={vizibil} />
-              ) : (
-                s.text
-              )}
-            </div>
-            <div className="stat__eticheta">{s.eticheta}</div>
+    <section className="repere" aria-label={ui.cifreCheie}>
+      <dl className="container repere__grid">
+        {statistici.map((s) => (
+          <div className="reper" key={s.valoare}>
+            <dt>{s.valoare}</dt>
+            <dd>{s.eticheta}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   )
 }

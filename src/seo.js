@@ -23,7 +23,7 @@ function afacere(limba) {
     description: t.seo.descriereAfacere,
     url: DOMENIU,
     mainEntityOfPage: adresa(limba),
-    image: `${DOMENIU}images/hero.jpg`,
+    image: `${DOMENIU}images/og-${limba}.jpg`,
     hasMap:
       'https://www.google.com/maps/search/?api=1&query=Str.+Stejarului+nr.+16,+Cisn%C4%83die,+jud.+Sibiu',
     vatID: contact.cui,
@@ -82,7 +82,7 @@ function intrebariStructurate(limba) {
 
 export function genereazaHead(limba) {
   const { seo } = texte[limba]
-  const poza = `${DOMENIU}images/og.jpg`
+  const poza = `${DOMENIU}images/og-${limba}.jpg`
   const meta = (atribut, nume, continut) =>
     `<meta ${atribut}="${nume}" content="${escapeHtml(continut)}" />`
   const jsonLd = (date) => `<script type="application/ld+json">${JSON.stringify(date)}</script>`

@@ -25,8 +25,8 @@ export default function App({ limba }) {
         <Statistici />
         <Servicii />
         <Pasi />
-        <Experienta />
         <Despre />
+        <Experienta />
         <Intrebari />
         <Contact />
       </main>

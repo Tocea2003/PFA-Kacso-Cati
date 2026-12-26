@@ -6,7 +6,7 @@ import { IconCheck } from './Icons.jsx'
 import SelectorLimba from './SelectorLimba.jsx'
 
 // Ancorele sectiunilor; textul fiecareia vine din `ui.nav`.
-const sectiuni = ['servicii', 'experienta', 'despre', 'intrebari', 'contact']
+const sectiuni = ['servicii', 'despre', 'experienta', 'intrebari', 'contact']
 
 export default function Header() {
   const { ui } = useTexte()
@@ -26,7 +26,7 @@ export default function Header() {
       <div className="container header__inner">
         <a href="#top" className="header__logo" onClick={() => setMeniuDeschis(false)}>
           <span className="header__logo-badge">
-            <IconCheck style={{ color: 'var(--albastru-accent)' }} />
+            <IconCheck />
           </span>
           <span>
             {contact.nume}

@@ -49,7 +49,7 @@ export default function Contact() {
   }
 
   const detalii = [
-    { icon: <IconPhone />, label: etichete.telefon, val: t.contact.telefon, href: `tel:+${contact.telefonWhatsApp}` },
+    { icon: <IconPhone />, mare: true, label: etichete.telefon, val: t.contact.telefon, href: `tel:+${contact.telefonWhatsApp}` },
     { icon: <IconMail />, label: etichete.email, val: contact.email, href: `mailto:${contact.email}` },
     {
       icon: <IconPin />,
@@ -62,17 +62,17 @@ export default function Contact() {
   ]
 
   return (
-    <section className="sectiune sectiune--gri" id="contact">
+    <section className="sectiune contact" id="contact">
       <div className="container">
-        <AntetSectiune numar="06" titlu={t.ui.titluri.contact} subtitlu={etichete.subtitlu} />
+        <AntetSectiune titlu={t.ui.titluri.contact} subtitlu={etichete.subtitlu} />
 
         <div className="contact__grid">
-          <Reveal className="contact__info" variant="left">
+          <Reveal className="contact__info">
             <h3>{etichete.invitatie}</h3>
             <p>{etichete.intro}</p>
 
             {detalii.map((d) => (
-              <div className="contact-detaliu" key={d.label}>
+              <div className={`contact-detaliu ${d.mare ? 'contact-detaliu--mare' : ''}`} key={d.label}>
                 <span className="contact-detaliu__icon">{d.icon}</span>
                 <div>
                   <div className="contact-detaliu__label">{d.label}</div>
@@ -117,10 +117,10 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          <Reveal variant="right" delay={100}>
+          <Reveal>
             <form className="contact-form" ref={formular} onSubmit={trimite} noValidate>
               <p className="contact-form__nota">
-                <IconWhatsApp style={{ width: 18, height: 18, color: 'var(--verde-wa)', flexShrink: 0 }} />
+                <IconWhatsApp style={{ width: 18, height: 18, color: 'var(--verde)', flexShrink: 0 }} />
                 {form.nota}
               </p>
 

@@ -37,29 +37,30 @@ export const contact = {
 const poza = (nume) => `${import.meta.env.BASE_URL}images/${nume}`
 
 export const poze = {
-  hero: poza('hero'),
-  heroMobil: poza('hero-mobil'),
+  piesa: poza('piesa'),
+  piesaMobil: poza('piesa-mobil'),
   profil: poza('profil'),
 }
 
-// Poza și iconița fiecărui serviciu, după `id`-ul din fișierele de texte.
-export const imaginiServicii = {
-  sortare: { imagine: poza('DSG11-scaled'), icon: 'sort' },
-  vizuala: { imagine: poza('serviciu-dimensional'), icon: 'ruler' },
-  defecte: { imagine: poza('serviciu-control'), icon: 'check' },
-  rework: { imagine: poza('serviciu-rework'), icon: 'tools' },
-  documentatie: { imagine: poza('serviciu-rapoarte'), icon: 'report' },
-  logistica: { imagine: poza('serviciu-logistica'), icon: 'flux' },
-  suport: { imagine: poza('serviciu-suport'), icon: 'fabrica' },
-  reclamatii: { imagine: poza('serviciu-reclamatii'), icon: 'reclamatii' },
-}
+// Ordinea și aspectul serviciilor pe pagină, după `id`-ul din fișierele de
+// texte. `lat` = card dublu; `imagine` e opțională, fără ea cardul are doar text.
+export const aspectServicii = [
+  { id: 'sortare', icon: 'sort', lat: true, principal: true },
+  { id: 'vizuala', icon: 'ruler', lat: true, imagine: poza('serviciu-dimensional') },
+  { id: 'defecte', icon: 'check' },
+  { id: 'rework', icon: 'tools' },
+  { id: 'documentatie', icon: 'report' },
+  { id: 'reclamatii', icon: 'reclamatii' },
+  { id: 'logistica', icon: 'flux', lat: true, imagine: poza('serviciu-logistica') },
+  { id: 'suport', icon: 'fabrica', lat: true, imagine: poza('serviciu-rework') },
+]
 
 // Dimensiunile reale ale fișierelor generate de scripts/optimizeaza-imagini.mjs.
 // Sunt trimise ca width/height ca pagina să nu „sară” la încărcarea pozelor.
 export const dimensiuniPoze = {
-  hero: { latime: 1600, inaltime: 1067 },
-  serviciu: { latime: 800, inaltime: 400 },
-  profil: { latime: 400, inaltime: 400 },
+  piesa: { latime: 1300, inaltime: 962 },
+  serviciu: { latime: 900, inaltime: 600 },
+  profil: { latime: 720, inaltime: 800 },
 }
 
 // ============================================================

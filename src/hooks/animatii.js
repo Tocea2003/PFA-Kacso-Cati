@@ -35,34 +35,6 @@ export function useReveal({ threshold = 0.15 } = {}) {
   return [ref, vizibil]
 }
 
-// Numerele care "urca" de la 0 la tinta, cu easing ease-out (cubic).
-// Porneste doar cand `activ` devine true.
-export function useCountUp(tinta, activ, durata = 1500) {
-  // Pornim de la valoarea finala: in HTML-ul livrat apare „20+”, nu „0+”, iar
-  // hidratarea gaseste acelasi text. Animatia reia de la 0 cand devine activa.
-  const [valoare, setValoare] = useState(tinta)
-
-  useEffect(() => {
-    if (!activ) return
-    if (miscareRedusa()) {
-      setValoare(tinta)
-      return
-    }
-    let raf
-    const start = performance.now()
-    const pas = (acum) => {
-      const t = Math.min((acum - start) / durata, 1)
-      const eased = 1 - Math.pow(1 - t, 3) // ease-out cubic
-      setValoare(Math.round(eased * tinta))
-      if (t < 1) raf = requestAnimationFrame(pas)
-    }
-    raf = requestAnimationFrame(pas)
-    return () => cancelAnimationFrame(raf)
-  }, [tinta, activ, durata])
-
-  return valoare
-}
-
 // Cat din pagina a fost parcurs, ca numar intre 0 si 1. Alimenteaza bara de
 // progres din header. Citirea se face in rAF, ca sa nu forteze layout la
 // fiecare eveniment de scroll.

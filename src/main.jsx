@@ -5,7 +5,6 @@ import { texte } from './data/content.js'
 import { limbaDinAdresa } from './limba.jsx'
 import './styles/fonturi.css'
 import './styles/global.css'
-import './styles/animatii.css'
 
 // In productie sunt deja scrise in HTML de pre-randare; aici conteaza pentru
 // `npm run dev`, unde toate limbile pornesc din acelasi index.html.
