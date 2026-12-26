@@ -82,7 +82,7 @@ function intrebariStructurate(limba) {
 
 export function genereazaHead(limba) {
   const { seo } = texte[limba]
-  const poza = `${DOMENIU}images/hero.jpg`
+  const poza = `${DOMENIU}images/og.jpg`
   const meta = (atribut, nume, continut) =>
     `<meta ${atribut}="${nume}" content="${escapeHtml(continut)}" />`
   const jsonLd = (date) => `<script type="application/ld+json">${JSON.stringify(date)}</script>`

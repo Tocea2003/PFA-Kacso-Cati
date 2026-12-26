@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { contact, construiesteLinkWhatsApp } from '../data/content.js'
+import { contact, construiesteLinkWhatsApp, construiesteLinkEmail } from '../data/content.js'
 import { useTexte } from '../limba.jsx'
 import { IconPhone, IconMail, IconPin, IconWhatsApp } from './Icons.jsx'
 import AntetSectiune from './AntetSectiune.jsx'
@@ -40,8 +40,12 @@ export default function Contact() {
       formular.current?.elements[campuriGresite[0]]?.focus()
       return
     }
-    const link = construiesteLinkWhatsApp(t, date)
-    window.open(link, '_blank', 'noopener,noreferrer')
+    // Ambele butoane trimit formularul; `value` spune pe ce canal.
+    if (e.nativeEvent.submitter?.value === 'email') {
+      window.location.href = construiesteLinkEmail(t, date)
+      return
+    }
+    window.open(construiesteLinkWhatsApp(t, date), '_blank', 'noopener,noreferrer')
   }
 
   const detalii = [
@@ -60,7 +64,7 @@ export default function Contact() {
   return (
     <section className="sectiune sectiune--gri" id="contact">
       <div className="container">
-        <AntetSectiune numar="05" titlu={t.ui.titluri.contact} subtitlu={etichete.subtitlu} />
+        <AntetSectiune numar="06" titlu={t.ui.titluri.contact} subtitlu={etichete.subtitlu} />
 
         <div className="contact__grid">
           <Reveal className="contact__info" variant="left">
@@ -126,6 +130,8 @@ export default function Contact() {
                   id="nume"
                   name="nume"
                   type="text"
+                  autoComplete="name"
+                  required
                   value={date.nume}
                   onChange={actualizeaza}
                   aria-invalid={erori.nume ? 'true' : undefined}
@@ -145,6 +151,7 @@ export default function Contact() {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   value={date.email}
                   onChange={actualizeaza}
                   aria-invalid={erori.email ? 'true' : undefined}
@@ -163,6 +170,7 @@ export default function Contact() {
                 <textarea
                   id="mesaj"
                   name="mesaj"
+                  required
                   value={date.mesaj}
                   onChange={actualizeaza}
                   aria-invalid={erori.mesaj ? 'true' : undefined}
@@ -179,6 +187,10 @@ export default function Contact() {
               <button type="submit" className="btn btn--wa">
                 <IconWhatsApp style={{ width: 20, height: 20 }} />
                 {form.trimite}
+              </button>
+              <button type="submit" value="email" className="btn btn--email">
+                <IconMail width="18" height="18" aria-hidden="true" />
+                {form.trimiteEmail}
               </button>
             </form>
           </Reveal>

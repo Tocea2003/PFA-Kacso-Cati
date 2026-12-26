@@ -48,6 +48,10 @@ export default function Header() {
 
         <SelectorLimba />
 
+        <a className="btn btn--primar header__cta" href="#contact">
+          {ui.cereOferta}
+        </a>
+
         <button
           className="header__toggle"
           type="button"

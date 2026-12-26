@@ -37,6 +37,8 @@ export default function Footer() {
 
         <div className="footer__jos">
           © {an} {contact.nume} — {t.contact.titulatura}. {t.ui.drepturi}
+          <br />
+          {t.ui.confidentialitate}
         </div>
       </div>
     </footer>

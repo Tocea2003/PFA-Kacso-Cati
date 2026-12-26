@@ -1,4 +1,4 @@
-import { imaginiServicii, dimensiuniPoze } from '../data/content.js'
+import { imaginiServicii, dimensiuniPoze, construiesteLinkWhatsApp } from '../data/content.js'
 import { useTexte } from '../limba.jsx'
 import ImagineCuFallback from './ImagineCuFallback.jsx'
 import { IconServiciu } from './Icons.jsx'
@@ -6,7 +6,8 @@ import AntetSectiune from './AntetSectiune.jsx'
 import Reveal from './Reveal.jsx'
 
 export default function Servicii() {
-  const { servicii, serviciiSubtitlu, ui } = useTexte()
+  const t = useTexte()
+  const { servicii, serviciiSubtitlu, ui } = t
 
   return (
     <section className="sectiune sectiune--alb" id="servicii">
@@ -15,7 +16,7 @@ export default function Servicii() {
 
         <div className="servicii__grid">
           {servicii.map((s, i) => (
-            <Reveal key={s.id} variant="up" delay={i * 90}>
+            <Reveal key={s.id} variant="up" delay={(i % 4) * 70} className="servicii__celula">
               <article className="serviciu-card">
                 <div className="serviciu-card__media">
                   <div className="serviciu-card__poza">
@@ -34,6 +35,15 @@ export default function Servicii() {
                 <div className="serviciu-card__body">
                   <h3 className="serviciu-card__titlu">{s.titlu}</h3>
                   <p className="serviciu-card__desc">{s.descriere}</p>
+                  <a
+                    className="serviciu-card__link"
+                    href={construiesteLinkWhatsApp(t, { mesaj: s.titlu })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${ui.cereOferta}: ${s.titlu}`}
+                  >
+                    {ui.cereOferta} <span aria-hidden="true">→</span>
+                  </a>
                 </div>
               </article>
             </Reveal>

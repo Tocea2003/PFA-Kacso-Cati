@@ -136,6 +136,32 @@ export const intrebari = [
   },
 ]
 
+export const pasiSubtitlu =
+  'From the first message to the final report, in four steps.'
+
+export const pasi = [
+  {
+    titlu: 'You send me the details',
+    descriere:
+      'Type of product, batch size, location and estimated duration — on WhatsApp, by email or through the form.',
+  },
+  {
+    titlu: 'We agree the requirements',
+    descriere:
+      'We start from your specification, drawing and tolerances, and you receive a quote based on them.',
+  },
+  {
+    titlu: 'I inspect and sort',
+    descriere:
+      'At your premises or at the agreed place of work: visual and dimensional inspection, with non-conforming parts separated.',
+  },
+  {
+    titlu: 'You receive the report',
+    descriere:
+      'I hand over the batch together with a record of the results and of the corrective actions taken.',
+  },
+]
+
 export const experientaSubtitlu =
   'Over 20 years in quality, logistics and industrial process management.'
 
@@ -191,6 +217,7 @@ export const inchidere =
   'Working with PFA Kacso Cati means quality services, flexibility and respect for each partner’s specific requirements.'
 
 export const whatsapp = {
+  subiectEmail: 'Quote request – quality control',
   salutCuNume: (nume) => `Hello, my name is ${nume}.`,
   salut: 'Hello,',
   email: 'Email',
@@ -214,6 +241,8 @@ export const ui = {
   inapoiSus: 'Back to top',
   cifreCheie: 'Key figures',
   pozaLipsa: 'Demo image',
+  cereOferta: 'Request a quote',
+  suna: 'Call',
   nav: {
     servicii: 'Services',
     experienta: 'Experience',
@@ -227,6 +256,7 @@ export const ui = {
     butonServicii: 'View services',
   },
   titluri: {
+    pasi: 'How it works',
     servicii: 'Services',
     experienta: 'Professional experience',
     despre: 'About',
@@ -241,7 +271,7 @@ export const ui = {
   },
   contact: {
     subtitlu:
-      'Fill in the form and your message will open directly in WhatsApp with your details already written.',
+      'Fill in the form and send your message by WhatsApp or email, with your details already written.',
     invitatie: 'Let’s talk about your needs',
     intro:
       'For any question about product inspection, sorting or quality reporting, you can contact me directly:',
@@ -255,7 +285,7 @@ export const ui = {
     inregistrata: 'registered on',
   },
   formular: {
-    nota: 'The button opens WhatsApp with the message already filled in. Just press “Send” in WhatsApp and you’re done.',
+    nota: 'This opens WhatsApp or your email app with the message already written. All you have to do is press “Send”.',
     nume: 'Name',
     numeExemplu: 'Your name',
     email: 'Email',
@@ -265,11 +295,14 @@ export const ui = {
     mesajExemplu:
       'Describe the type of products, the quantity and the kind of inspection you need...',
     trimite: 'Send on WhatsApp',
+    trimiteEmail: 'Send by email',
     eroareNume: 'Please enter your name.',
     eroareEmail: 'The email address does not look valid.',
     eroareMesaj: 'Please describe which products you would like inspected.',
   },
   drepturi: 'All rights reserved.',
+  confidentialitate:
+    'This website does not use cookies and does not store the data entered in the form.',
 }
 
 export const seo = {

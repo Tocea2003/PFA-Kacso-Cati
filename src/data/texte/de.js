@@ -137,6 +137,32 @@ export const intrebari = [
   },
 ]
 
+export const pasiSubtitlu =
+  'Von der ersten Nachricht bis zum Abschlussbericht in vier Schritten.'
+
+export const pasi = [
+  {
+    titlu: 'Sie senden mir die Angaben',
+    descriere:
+      'Produktart, Losgröße, Einsatzort und voraussichtliche Dauer – per WhatsApp, per E-Mail oder über das Formular.',
+  },
+  {
+    titlu: 'Wir klären die Anforderungen',
+    descriere:
+      'Grundlage sind Ihre Spezifikation, Zeichnung und Toleranzen; darauf basierend erhalten Sie ein Angebot.',
+  },
+  {
+    titlu: 'Ich prüfe und sortiere',
+    descriere:
+      'Bei Ihnen vor Ort oder am vereinbarten Einsatzort: Sicht- und Maßprüfung mit Trennung der fehlerhaften Teile.',
+  },
+  {
+    titlu: 'Sie erhalten den Bericht',
+    descriere:
+      'Ich übergebe das Los zusammen mit der Dokumentation der Ergebnisse und der umgesetzten Korrekturmaßnahmen.',
+  },
+]
+
 export const experientaSubtitlu =
   'Über 20 Jahre in den Bereichen Qualität, Logistik und Management industrieller Prozesse.'
 
@@ -192,6 +218,7 @@ export const inchidere =
   'Die Zusammenarbeit mit PFA Kacso Cati steht für hochwertige Dienstleistungen, Flexibilität und die Einhaltung der spezifischen Anforderungen jedes Partners.'
 
 export const whatsapp = {
+  subiectEmail: 'Angebotsanfrage – Qualitätskontrolle',
   salutCuNume: (nume) => `Guten Tag, mein Name ist ${nume}.`,
   salut: 'Guten Tag!',
   email: 'E-Mail',
@@ -215,6 +242,8 @@ export const ui = {
   inapoiSus: 'Nach oben',
   cifreCheie: 'Kennzahlen',
   pozaLipsa: 'Beispielbild',
+  cereOferta: 'Angebot anfordern',
+  suna: 'Anrufen',
   nav: {
     servicii: 'Leistungen',
     experienta: 'Erfahrung',
@@ -228,6 +257,7 @@ export const ui = {
     butonServicii: 'Leistungen ansehen',
   },
   titluri: {
+    pasi: 'So läuft es ab',
     servicii: 'Leistungen',
     experienta: 'Berufserfahrung',
     despre: 'Über mich',
@@ -242,7 +272,7 @@ export const ui = {
   },
   contact: {
     subtitlu:
-      'Füllen Sie das Formular aus, und Ihre Nachricht öffnet sich direkt in WhatsApp mit den bereits eingetragenen Angaben.',
+      'Füllen Sie das Formular aus und senden Sie Ihre Nachricht per WhatsApp oder E-Mail – die Angaben sind bereits eingetragen.',
     invitatie: 'Sprechen wir über Ihre Anforderungen',
     intro:
       'Bei Fragen zur Prüfung, Sortierung oder Qualitätsdokumentation von Produkten können Sie mich direkt kontaktieren:',
@@ -256,7 +286,7 @@ export const ui = {
     inregistrata: 'eingetragen am',
   },
   formular: {
-    nota: 'Die Schaltfläche öffnet WhatsApp mit der vorausgefüllten Nachricht. Tippen Sie in WhatsApp nur noch auf „Senden“ – fertig.',
+    nota: 'Es öffnet sich WhatsApp oder Ihr E-Mail-Programm mit der fertigen Nachricht. Sie müssen nur noch auf „Senden“ tippen.',
     nume: 'Name',
     numeExemplu: 'Ihr Name',
     email: 'E-Mail',
@@ -266,11 +296,14 @@ export const ui = {
     mesajExemplu:
       'Beschreiben Sie die Art der Produkte, die Menge und die gewünschte Prüfung...',
     trimite: 'Per WhatsApp senden',
+    trimiteEmail: 'Per E-Mail senden',
     eroareNume: 'Bitte geben Sie Ihren Namen ein.',
     eroareEmail: 'Die E-Mail-Adresse scheint ungültig zu sein.',
     eroareMesaj: 'Bitte beschreiben Sie, welche Produkte geprüft werden sollen.',
   },
   drepturi: 'Alle Rechte vorbehalten.',
+  confidentialitate:
+    'Diese Website verwendet keine Cookies und speichert keine Formulardaten.',
 }
 
 export const seo = {

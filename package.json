@@ -11,6 +11,8 @@
     "imagini": "node scripts/optimizeaza-imagini.mjs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/ibm-plex-sans": "^6.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

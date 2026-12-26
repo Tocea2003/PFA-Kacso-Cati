@@ -70,6 +70,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Antetul e fix: fara asta acopera inceputul sectiunii la click in meniu. */
+  scroll-padding-top: 30px;
 }
 
 body {
@@ -470,9 +472,8 @@ ul {
 .hero__content {
   position: relative;
   z-index: 2;
-  /* 680px de text + cate 20px de margine, ca sa nu atinga ecranul pe telefon. */
-  max-width: 720px;
-  padding: 60px 20px;
+  max-width: 680px;
+  padding: 60px 0;
 }
 .hero__eyebrow {
   display: inline-flex;
@@ -497,7 +498,7 @@ ul {
   margin-bottom: 22px;
 }
 .hero__nume {
-  color: var(--albastru-accent);
+  color: #9cc0e0;
 }
 .hero__subtitlu {
   font-size: 1.08rem;
@@ -622,7 +623,6 @@ ul {
    ============================================================ */
 .timeline {
   max-width: 760px;
-  margin: 0 auto;
   position: relative;
   padding-left: 30px;
 }
@@ -784,7 +784,7 @@ ul {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(31, 78, 121, 0.1);
   color: var(--albastru-mediu);
   display: flex;
   align-items: center;
@@ -923,7 +923,7 @@ a.contact-detaliu__val:hover {
 .camp textarea:focus {
   outline: none;
   border-color: var(--albastru-mediu);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.16);
 }
 .camp textarea {
   resize: vertical;
@@ -931,10 +931,10 @@ a.contact-detaliu__val:hover {
 }
 .camp--eroare input,
 .camp--eroare textarea {
-  border-color: #e05656;
+  border-color: #c03535;
 }
 .camp__eroare {
-  color: #e05656;
+  color: #c03535;
   font-size: 0.82rem;
   margin-top: 5px;
 }
@@ -1056,7 +1056,7 @@ a.contact-detaliu__val:hover {
 .footer__valori span {
   position: relative;
   font-size: 0.85rem;
-  color: var(--albastru-accent);
+  color: #9cc0e0;
   font-weight: 600;
   letter-spacing: 0.5px;
 }
@@ -1064,7 +1064,7 @@ a.contact-detaliu__val:hover {
   content: '•';
   position: absolute;
   right: -12px;
-  color: var(--gri);
+  color: #a3adb9;
 }
 .footer__contact {
   font-size: 0.92rem;
@@ -1073,10 +1073,10 @@ a.contact-detaliu__val:hover {
 .footer__oficial {
   margin-top: 6px;
   font-size: 0.82rem;
-  color: var(--gri);
+  color: #a3adb9;
 }
 .footer__contact a:hover {
-  color: var(--albastru-accent);
+  color: #9cc0e0;
 }
 .footer__jos {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1084,7 +1084,7 @@ a.contact-detaliu__val:hover {
   padding-top: 20px;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--gri);
+  color: #a3adb9;
 }
 
 /* ============================================================
@@ -1148,5 +1148,217 @@ a.contact-detaliu__val:hover {
     margin-right: 6px;
     padding-left: 0;
     border-left: none;
+  }
+}
+
+/* ============================================================
+   CONTUR DE FOCUS PE FUNDAL INCHIS
+   ============================================================ */
+.hero a:focus-visible,
+.footer a:focus-visible {
+  outline-color: var(--alb);
+}
+
+/* ============================================================
+   CARDURI SERVICII: inaltimi egale + link de oferta
+   ============================================================ */
+.servicii__celula {
+  display: flex;
+}
+.servicii__celula .serviciu-card {
+  width: 100%;
+}
+.serviciu-card__body {
+  display: flex;
+  flex-direction: column;
+}
+.serviciu-card__link {
+  margin-top: auto;
+  padding: 16px 0 4px;
+  align-self: flex-start;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--albastru-mediu);
+}
+.serviciu-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ============================================================
+   CUM LUCRAM (pasi)
+   ============================================================ */
+.pasi {
+  list-style: none;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pas {
+  border-top: 2px solid var(--albastru);
+  padding-top: 20px;
+}
+.pas__numar {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--alama);
+  margin-bottom: 14px;
+}
+.pas__titlu {
+  font-size: 1.1rem;
+  color: var(--albastru);
+  margin-bottom: 8px;
+}
+.pas__desc {
+  color: var(--gri-inchis);
+  font-size: 0.96rem;
+}
+@media (max-width: 1000px) {
+  .pasi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .pasi {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .pas {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    padding-top: 16px;
+  }
+  .pas__numar {
+    grid-row: span 2;
+  }
+}
+
+/* ============================================================
+   INTREBARI: titlul la stanga, lista la dreapta
+   ============================================================ */
+@media (min-width: 1000px) {
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .faq__grid > :first-child {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+/* ============================================================
+   BUTOANE SUPLIMENTARE
+   ============================================================ */
+.header__cta {
+  display: none;
+  margin-left: 18px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+}
+@media (min-width: 1040px) {
+  .header__cta {
+    display: inline-flex;
+  }
+}
+.btn--email {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+  color: var(--albastru);
+  border-color: var(--linie-forte);
+  background-color: var(--alb);
+}
+.btn--email:hover {
+  border-color: var(--albastru);
+}
+
+/* Bara fixa cu apel si WhatsApp, doar pe telefon. */
+.bara-contact {
+  display: none;
+}
+@media (max-width: 720px) {
+  .bara-contact {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--alb);
+    border-top: 1px solid var(--linie);
+  }
+  .bara-contact .btn {
+    justify-content: center;
+    padding: 12px;
+  }
+  .footer {
+    padding-bottom: 100px;
+  }
+  /* Deasupra barei de contact, nu peste ea. */
+  .scroll-top.scroll-top {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    right: 14px;
+  }
+  .contact-form {
+    padding: 22px 18px;
+  }
+}
+
+/* Pe telefon cardurile devin randuri compacte: poza mica la stanga. Altfel
+   cele opt servicii ar ocupa singure peste trei ecrane. */
+@media (max-width: 619px) {
+  .servicii__grid {
+    gap: 14px;
+  }
+  .serviciu-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .serviciu-card__media {
+    height: 100%;
+  }
+  .serviciu-card__poza {
+    position: absolute;
+    inset: 0;
+  }
+  .serviciu-card__icon {
+    display: none;
+  }
+  .serviciu-card__body {
+    padding: 16px 16px 12px;
+  }
+  .serviciu-card__titlu {
+    font-size: 1.06rem;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .serviciu-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .serviciu-card__link {
+    padding: 10px 0 6px;
+  }
+}
+
+/* Fiecare intrebare e singura in invelisul ei de animatie, deci e mereu
+   `:last-child`; linia de jos ramane doar la ultima din lista. */
+.faq > :not(:last-child) .faq__item {
+  border-bottom: none;
+}
+
+.contact-zona .contact-zona__nota {
+  margin: 12px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

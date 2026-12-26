@@ -148,6 +148,33 @@ export const intrebari = [
   },
 ]
 
+// --- Cum decurge colaborarea ---
+export const pasiSubtitlu =
+  'De la primul mesaj până la raportul final, în patru pași.'
+
+export const pasi = [
+  {
+    titlu: 'Îmi trimiteți detaliile',
+    descriere:
+      'Tipul produsului, volumul lotului, locul și durata estimată — pe WhatsApp, pe email sau prin formular.',
+  },
+  {
+    titlu: 'Stabilim cerințele',
+    descriere:
+      'Pornim de la specificația, desenul și toleranțele dumneavoastră, iar pe baza lor primiți oferta.',
+  },
+  {
+    titlu: 'Verific și sortez',
+    descriere:
+      'La sediul dumneavoastră sau la punctul de lucru convenit: control vizual și dimensional, cu separarea pieselor neconforme.',
+  },
+  {
+    titlu: 'Primiți raportul',
+    descriere:
+      'Predau lotul împreună cu evidența rezultatelor și a acțiunilor corective aplicate.',
+  },
+]
+
 // --- Experiență (timeline) ---
 export const experientaSubtitlu =
   'Peste 20 de ani în domeniul calității, logisticii și managementului proceselor industriale.'
@@ -208,6 +235,7 @@ export const inchidere =
 
 // --- Mesajul pre-completat din WhatsApp ---
 export const whatsapp = {
+  subiectEmail: 'Cerere ofertă – control calitate',
   salutCuNume: (nume) => `Bună ziua, sunt ${nume}.`,
   salut: 'Bună ziua,',
   email: 'Email',
@@ -233,6 +261,8 @@ export const ui = {
   inapoiSus: 'Înapoi sus',
   cifreCheie: 'Cifre cheie',
   pozaLipsa: 'Poza demo',
+  cereOferta: 'Cere ofertă',
+  suna: 'Sună',
   nav: {
     servicii: 'Servicii',
     experienta: 'Experiență',
@@ -246,6 +276,7 @@ export const ui = {
     butonServicii: 'Vezi serviciile',
   },
   titluri: {
+    pasi: 'Cum lucrăm',
     servicii: 'Servicii',
     experienta: 'Experiență profesională',
     despre: 'Despre',
@@ -260,7 +291,7 @@ export const ui = {
   },
   contact: {
     subtitlu:
-      'Completați formularul, iar mesajul va fi trimis direct pe WhatsApp cu datele deja scrise.',
+      'Completați formularul și trimiteți mesajul pe WhatsApp sau pe email, cu datele deja scrise.',
     invitatie: 'Să discutăm despre nevoile dumneavoastră',
     intro:
       'Pentru orice întrebare legată de verificarea, sortarea sau raportarea calității produselor, mă puteți contacta direct:',
@@ -274,7 +305,7 @@ export const ui = {
     inregistrata: 'înregistrată',
   },
   formular: {
-    nota: 'La apăsarea butonului se deschide WhatsApp cu mesajul pre-completat. Mai apăsați o dată „Trimite” în WhatsApp și gata.',
+    nota: 'Se deschide WhatsApp sau aplicația de email, cu mesajul gata scris. Mai rămâne doar să apăsați „Trimite”.',
     nume: 'Nume',
     numeExemplu: 'Numele dumneavoastră',
     email: 'Email',
@@ -284,11 +315,14 @@ export const ui = {
     mesajExemplu:
       'Descrieți tipul produselor, cantitatea și ce fel de verificare aveți nevoie...',
     trimite: 'Trimite pe WhatsApp',
+    trimiteEmail: 'Trimite pe email',
     eroareNume: 'Introduceți numele.',
     eroareEmail: 'Adresa de email nu pare validă.',
     eroareMesaj: 'Descrieți ce produse doriți verificate.',
   },
   drepturi: 'Toate drepturile rezervate.',
+  confidentialitate:
+    'Site-ul nu folosește cookie-uri și nu stochează datele din formular.',
 }
 
 // --- Texte pentru Google și pentru previzualizarea linkului pe rețele sociale ---

@@ -4,8 +4,7 @@
 //
 // Rulat dupa cele doua build-uri Vite (client + ssr), din scriptul `build`.
 // Rezultatul: pagina livrata contine deja textele, nu doar un <div> gol.
-// React preia controlul la incarcare si inlocuieste continutul, deci
-// comportamentul in browser ramane neschimbat.
+// React o preia la incarcare (hidratare), fara sa o redeseneze.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'

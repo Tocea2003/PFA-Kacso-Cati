@@ -9,9 +9,9 @@ export default function Despre() {
   const { despre, inchidere, calificari, competente, ui } = useTexte()
 
   return (
-    <section className="sectiune sectiune--alb" id="despre">
+    <section className="sectiune sectiune--gri" id="despre">
       <div className="container">
-        <AntetSectiune numar="03" titlu={ui.titluri.despre} />
+        <AntetSectiune numar="04" titlu={ui.titluri.despre} />
 
         <div className="despre__grid">
           <Reveal className="despre__text" variant="left">

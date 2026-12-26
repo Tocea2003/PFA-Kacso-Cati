@@ -62,6 +62,25 @@ for (const fisier of fisiere) {
   console.log(`  ${fisier} → ${dimensiuni.join(', ')}`)
 }
 
+// Variante speciale ale pozei hero: decupaj portret pentru telefon si
+// 1200x630 pentru previzualizarea linkului (WhatsApp, LinkedIn, Facebook).
+const hero = sharp(resolve(sursa, 'hero.jpg')).rotate()
+await hero
+  .clone()
+  .resize({ width: 800, height: 1200, fit: 'cover', position: 'attention' })
+  .webp({ quality: 62 })
+  .toFile(resolve(destinatie, 'hero-mobil.webp'))
+await hero
+  .clone()
+  .resize({ width: 1200, height: 630, fit: 'cover' })
+  .jpeg({ quality: 80, mozjpeg: true })
+  .toFile(resolve(destinatie, 'og.jpg'))
+await sharp(resolve(radacina, 'public/favicon.svg'), { density: 600 })
+  .resize(180, 180)
+  .flatten({ background: '#1e3a5f' })
+  .png()
+  .toFile(resolve(radacina, 'public/apple-touch-icon.png'))
+
 const mb = (b) => (b / 1024 / 1024).toFixed(2)
 console.log(
   `\n[imagini] ${fisiere.length} imagini: ${mb(totalInainte)}MB → ${mb(totalDupa)}MB (rezerva JPEG)`,

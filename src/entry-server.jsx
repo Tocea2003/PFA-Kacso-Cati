@@ -4,12 +4,12 @@
 //
 // Atentie: nu importa fisiere CSS aici — stilurile sunt incluse prin main.jsx
 // in build-ul de client.
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 
 export { texte, limbi, caleLimba, LIMBA_IMPLICITA } from './data/content.js'
 export { genereazaHead } from './seo.js'
 
 export function render(limba) {
-  return renderToStaticMarkup(<App limba={limba} />)
+  return renderToString(<App limba={limba} />)
 }

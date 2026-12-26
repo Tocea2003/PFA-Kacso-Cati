@@ -8,9 +8,9 @@ export default function Experienta() {
   const [refTimeline, vizibil] = useReveal({ threshold: 0.2 })
 
   return (
-    <section className="sectiune sectiune--gri" id="experienta">
+    <section className="sectiune sectiune--alb" id="experienta">
       <div className="container">
-        <AntetSectiune numar="02" titlu={ui.titluri.experienta} subtitlu={experientaSubtitlu} />
+        <AntetSectiune numar="03" titlu={ui.titluri.experienta} subtitlu={experientaSubtitlu} />
 
         <div className={`timeline ${vizibil ? 'is-vizibil' : ''}`} ref={refTimeline}>
           {experienta.map((e, i) => (

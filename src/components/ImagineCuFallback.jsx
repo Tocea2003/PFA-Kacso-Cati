@@ -10,6 +10,7 @@ import { IconImage } from './Icons.jsx'
 // sunt obligatorii: fara ele pagina isi schimba layoutul cand se incarca pozele.
 export default function ImagineCuFallback({
   src,
+  srcMobil,
   alt,
   eticheta,
   latime,
@@ -33,6 +34,9 @@ export default function ImagineCuFallback({
 
   return (
     <picture>
+      {srcMobil && (
+        <source srcSet={`${srcMobil}.webp`} type="image/webp" media="(max-width: 720px)" />
+      )}
       <source srcSet={`${src}.webp`} type="image/webp" />
       <img
         className={
@@ -48,7 +52,10 @@ export default function ImagineCuFallback({
         ref={(el) => {
           // Daca poza e deja in cache, `load` s-a declansat inainte sa apucam
           // sa ascultam. `complete` acopera cazul asta.
-          if (el?.complete) setIncarcata(true)
+          // Acelasi lucru pentru o poza care a esuat inainte de hidratare.
+          if (!el?.complete) return
+          if (el.naturalWidth === 0) setEroare(true)
+          else setIncarcata(true)
         }}
         onLoad={() => setIncarcata(true)}
         onError={() => setEroare(true)}

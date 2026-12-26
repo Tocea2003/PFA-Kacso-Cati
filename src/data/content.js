@@ -38,6 +38,7 @@ const poza = (nume) => `${import.meta.env.BASE_URL}images/${nume}`
 
 export const poze = {
   hero: poza('hero'),
+  heroMobil: poza('hero-mobil'),
   profil: poza('profil'),
 }
 
@@ -62,13 +63,21 @@ export const dimensiuniPoze = {
 }
 
 // ============================================================
-//  Ajutor: construiește linkul WhatsApp cu mesaj pre-completat,
-//  în limba paginii (`t` = textele limbii curente).
+//  Ajutor: construiește linkurile WhatsApp și email cu mesaj
+//  pre-completat, în limba paginii (`t` = textele limbii curente).
 // ============================================================
-export function construiesteLinkWhatsApp(t, { nume, email, mesaj } = {}) {
+function textMesaj(t, { nume, email, mesaj } = {}) {
   const linii = [nume?.trim() ? t.whatsapp.salutCuNume(nume.trim()) : t.whatsapp.salut]
   if (email?.trim()) linii.push(`${t.whatsapp.email}: ${email.trim()}`)
   linii.push(t.whatsapp.cerere)
   if (mesaj?.trim()) linii.push(mesaj.trim())
-  return `https://wa.me/${contact.telefonWhatsApp}?text=${encodeURIComponent(linii.join('\n'))}`
+  return linii.join('\n')
 }
+
+export const construiesteLinkWhatsApp = (t, date) =>
+  `https://wa.me/${contact.telefonWhatsApp}?text=${encodeURIComponent(textMesaj(t, date))}`
+
+// \r\n: aplicatiile de email cer CRLF ca sa pastreze randurile.
+export const construiesteLinkEmail = (t, date) =>
+  `mailto:${contact.email}?subject=${encodeURIComponent(t.whatsapp.subiectEmail)}` +
+  `&body=${encodeURIComponent(textMesaj(t, date).replace(/\n/g, '\r\n'))}`

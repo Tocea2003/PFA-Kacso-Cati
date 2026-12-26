@@ -13,6 +13,7 @@ export default function Hero() {
       <div className="hero__bg">
         <ImagineCuFallback
           src={poze.hero}
+          srcMobil={poze.heroMobil}
           alt={ui.hero.altPoza}
           eticheta={ui.pozaLipsa}
           latime={dimensiuniPoze.hero.latime}
@@ -22,26 +23,28 @@ export default function Hero() {
       </div>
       <div className="hero__overlay"></div>
 
-      <div className="container hero__content">
-        <span className="hero__eyebrow eticheta-tehnica">{hero.eyebrow}</span>
-        <h1 className="hero__titlu">
-          {hero.titlu} <br />
-          <span className="hero__nume">{contact.nume}</span>
-        </h1>
-        <p className="hero__subtitlu">{hero.subtitlu}</p>
-        <div className="hero__actiuni">
-          <a
-            className="btn btn--wa"
-            href={linkWA}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <IconWhatsApp style={{ width: 20, height: 20 }} />
-            {ui.hero.butonWhatsApp}
-          </a>
-          <a className="btn btn--contur" href="#servicii">
-            {ui.hero.butonServicii}
-          </a>
+      <div className="container">
+        <div className="hero__content">
+          <span className="hero__eyebrow eticheta-tehnica">{hero.eyebrow}</span>
+          <h1 className="hero__titlu">
+            {hero.titlu} <br />
+            <span className="hero__nume">{contact.nume}</span>
+          </h1>
+          <p className="hero__subtitlu">{hero.subtitlu}</p>
+          <div className="hero__actiuni">
+            <a
+              className="btn btn--wa"
+              href={linkWA}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <IconWhatsApp style={{ width: 20, height: 20 }} />
+              {ui.hero.butonWhatsApp}
+            </a>
+            <a className="btn btn--contur" href="#servicii">
+              {ui.hero.butonServicii}
+            </a>
+          </div>
         </div>
       </div>
     </section>

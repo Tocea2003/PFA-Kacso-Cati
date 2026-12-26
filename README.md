@@ -53,6 +53,9 @@ in **`src/data/content.js`**.
 
 Nu trebuie sa modifici componentele pentru a schimba textele.
 
+Fonturile (IBM Plex) sunt gazduite pe site, din pachetele `@fontsource` — vezi
+`src/styles/fonturi.css`. Nu se incarca nimic de la Google Fonts.
+
 ## Cum inlocuiesti pozele
 
 Pozele **originale, la rezolutie mare**, stau in folderul `imagini-sursa/`.
@@ -87,6 +90,9 @@ rularea scriptului.
 Daca schimbi dimensiunile la care e afisata o poza, actualizeaza si
 `dimensiuniPoze` din `src/data/content.js` — valorile de acolo ajung in
 atributele `width`/`height` si tin layoutul pe loc cat timp se incarca poza.
+
+Din `hero.jpg` se genereaza in plus `hero-mobil.webp` (decupaj pentru telefon) si
+`og.jpg` (imaginea care apare cand trimiti linkul pe WhatsApp sau Facebook).
 
 Pana pui pozele reale, se afiseaza automat un placeholder stilizat (nimic stricat).
 
