@@ -470,8 +470,9 @@ ul {
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 680px;
-  padding: 60px 0;
+  /* 680px de text + cate 20px de margine, ca sa nu atinga ecranul pe telefon. */
+  max-width: 720px;
+  padding: 60px 20px;
 }
 .hero__eyebrow {
   display: inline-flex;
